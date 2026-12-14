@@ -22,7 +22,7 @@
 form{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}form .full{grid-column:1/-1}@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:6px;font-weight:600;font-size:.95rem}input,select,textarea{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}textarea{min-height:120px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
 .fmsg{grid-column:1/-1;margin:0;min-height:1.4em;font-weight:500}.fmsg.ok{color:#fff}.fmsg.warn{color:var(--sand)}
-.side .card{margin-bottom:16px}.side .card h3{margin-bottom:6px}.side a{color:var(--ink)}</style>
+.side .card{margin-bottom:16px}.side .card h3{margin-bottom:6px}.side a{color:var(--ink)}.side a.big{font:700 1.7rem "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:.02em}.side a.big:hover{color:var(--accent)}.side .fb{margin-top:8px}</style>
 <div class="cgrid">
 <form id="quote" novalidate>
 <input type="hidden" name="_subject" value="New shoot request from SB Visions site"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -37,8 +37,8 @@ label{display:grid;gap:6px;font-weight:600;font-size:.95rem}input,select,textare
 <p class="fmsg" id="formMsg" role="status"></p>
 </form>
 <div class="side">
-<div class="card"><h3>Call or text</h3><p>Phone number coming soon</p></div>
-<div class="card"><h3>Message on Facebook</h3><p><a href="https://www.facebook.com/shawn.brown.382947" target="_blank" rel="noopener">facebook.com/shawn.brown.382947</a></p></div>
+<div class="card"><h3>Call or text</h3><p><a class="big" href="tel:+19122782067">(912) 278-2067</a></p></div>
+<div class="card"><h3>Message on Facebook</h3><a class="btn ghost fb" href="https://www.facebook.com/shawn.brown.382947" target="_blank" rel="noopener">Open Facebook <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
 <div class="card"><h3>Service area</h3><p>Based in Baxley, GA. Serving Appling County and surrounding Southeast Georgia. Ask about travel for jobs farther out.</p></div>
 </div></div></div></section>
 
@@ -46,7 +46,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:.95rem}input,select,textare
   <div class="cols">
     <div><a class="logo" href="index.html" style="padding:0;margin-bottom:12px"><b>SB</b><span>VISIONS</span></a><p>Drone video and photography based in Baxley, Georgia, serving Southeast Georgia.</p></div>
     <div><h4>Pages</h4><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Book a shoot</a></div>
-    <div><h4>Follow</h4><a href="https://www.facebook.com/shawn.brown.382947" target="_blank" rel="noopener">Facebook</a></div>
+    <div><h4>Contact</h4><a href="tel:+19122782067">(912) 278-2067</a><a href="https://www.facebook.com/shawn.brown.382947" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="legal"><span>&copy; <span class="yr">2026</span> SB Visions</span><span>Site by <a href="https://trecholabs.com" style="display:inline">Trecho Labs</a></span></div>
 </div></footer>
