@@ -6,7 +6,7 @@ if(m&&n)m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.set
 // tap a clip to play or pause it
 document.querySelectorAll('.tile video').forEach(v=>{const t=v.closest('.tile');t.style.cursor='pointer';t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('aria-label','Play video');
 const tog=()=>{if(v.paused){document.querySelectorAll('.tile video').forEach(o=>{if(o!==v)o.pause()});v.play().catch(()=>{});t.classList.add('on')}else{v.pause();t.classList.remove('on')}};
-t.addEventListener('click',tog);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})});
+t.addEventListener('click',tog);if(matchMedia('(hover:hover)').matches){t.addEventListener('mouseenter',()=>{if(v.paused)tog()});t.addEventListener('mouseleave',()=>{if(!v.paused)tog()})}t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})});
 // pause the hero clip for people who prefer less motion
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>v.pause());
 
