@@ -7,6 +7,10 @@ if(m&&n)m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.set
 document.querySelectorAll('.tile video').forEach(v=>{const t=v.closest('.tile');const link=t.tagName==='A';if(!link){t.style.cursor='pointer';t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('aria-label','Play video')}
 const tog=()=>{if(v.paused){document.querySelectorAll('.tile video').forEach(o=>{if(o!==v)o.pause()});v.play().catch(()=>{});t.classList.add('on')}else{v.pause();t.classList.remove('on')}};
 if(!link)t.addEventListener('click',tog);if(matchMedia('(hover:hover)').matches){t.addEventListener('mouseenter',()=>{if(v.paused)tog()});t.addEventListener('mouseleave',()=>{if(!v.paused)tog()})}if(!link)t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})});
+// phones and tablets have no hover: play each clip while it is on screen, pause when it scrolls away
+if(!matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,t=v.closest('.tile');if(e.isIntersecting&&e.intersectionRatio>=.6){v.play().then(()=>t.classList.add('on')).catch(()=>{})}else{v.pause();t.classList.remove('on')}}),{threshold:[0,.6]});
+document.querySelectorAll('.tile video').forEach(v=>io.observe(v))}
 // pause the hero clip for people who prefer less motion
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>v.pause());
 
